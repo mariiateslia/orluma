@@ -1435,6 +1435,7 @@ hr {
   min-width: 0;
 }
 .document-search {
+  margin-top: 14px;
   margin-bottom: 16px;
 }
 .document-page {
