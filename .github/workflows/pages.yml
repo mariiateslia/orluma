@@ -27,6 +27,9 @@ jobs:
           test -f site/assets/stone-fog.jpg
           test -f site/assets/favicon_orluma_light.svg
           test -f site/assets/favicon_orluma_dark.svg
+          test -f site/assets/fonts/archivo-latin-standard-normal.woff2
+          test -f site/assets/fonts/archivo-latin-ext-standard-normal.woff2
+          test -f site/assets/fonts/Archivo-OFL.txt
           ! rg -n 'orluma\.mariateslia\.site|\.env|RESEND_API_KEY|DATABASE_URL' site
           ! rg -n 'href="/(?!/)"|src="/(?!/)' site --pcre2
       - uses: actions/upload-pages-artifact@v3
