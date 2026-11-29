@@ -102,6 +102,26 @@ export const expenseInput = z.object({
   paidOn: date.refine((value) => value !== null),
   note: z.string().trim().max(2000).default(''),
 });
+export const expenseImportInput = z.object({
+  rows: z
+    .array(
+      z.object({
+        projectId: uuid,
+        title: text(200),
+        amountCents: positiveCents,
+        category: text(60),
+        paidOn: date.refine((value) => value !== null),
+        currency: z.enum(['USD', 'EUR', 'GBP', 'CAD', 'AUD']),
+        sourceAccount: z.string().trim().max(160).optional().default(''),
+        sourceReference: z.string().trim().max(200).optional().default(''),
+        duplicateOccurrence: z.number().int().min(0).max(500),
+        posted: z.literal(true),
+        direction: z.literal('outflow'),
+      }),
+    )
+    .min(1)
+    .max(500),
+});
 export const commentInput = z.object({
   entityType: z.enum(['task', 'document', 'request']),
   entityId: uuid,

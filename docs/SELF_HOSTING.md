@@ -6,10 +6,10 @@ Use Node.js 24, PostgreSQL 16+ (locally verified on 17), and SMTP or Resend. Ser
 
 | Variable                                | Purpose                                                                                                                                                                                                                                  |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                               | Exact public origin, e.g. `https://orluma.mariateslia.site`. No subpath hosting. Used for cookies, origin checks and email callbacks.                                                                                                    |
+| `APP_URL`                               | Exact public origin, e.g. `https://orluma.example.com`. No subpath hosting. Used for cookies, origin checks and email callbacks.                                                                                                         |
 | `DATABASE_URL`                          | PostgreSQL URL, server only. Prefer the hosting provider’s private connection URL.                                                                                                                                                       |
 | `AUTH_SECRET`                           | At least 32 random characters, generated once; signs authentication and encrypts queued mail. Preserve across restarts/deploys.                                                                                                          |
-| `MAIL_FROM`                             | Verified sender in production, e.g. `Orluma <no-reply@auth.orluma.mariateslia.site>`.                                                                                                                                                    |
+| `MAIL_FROM`                             | Verified sender in production, e.g. `Orluma <no-reply@mail.example.com>`.                                                                                                                                                                |
 | `RESEND_API_KEY`                        | Optional production mail API key. If set, takes precedence over SMTP.                                                                                                                                                                    |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | Alternative mail transport. Port 465 generally uses `SMTP_SECURE=true`; STARTTLS on 587 uses false. Non-local SMTP requires TLS by default; `SMTP_REQUIRE_TLS=false` is an explicit operator override. No certificate-validation bypass. |
 | `SMTP_USER`, `SMTP_PASSWORD`            | SMTP credentials if required. Local Mailpit needs neither.                                                                                                                                                                               |
@@ -32,15 +32,21 @@ Open exactly `APP_URL` when testing the build: `localhost` and `127.0.0.1` are d
 
 ## Publish a single shared instance
 
-1. Create the PostgreSQL database and web service in the same region. Link the intended Git branch. Confirm the hosting quote before provisioning paid services.
+1. Create the PostgreSQL database and web service in the same region. Link the intended Git branch. Confirm the hosting quote before provisioning paid services. There is no per-seat charge, but compute, database, email, domain, storage and backups are provided and paid for by the operator when applicable.
 2. Set server secrets and `BOOTSTRAP_EMAIL`. Build with `npm ci && npm run build`, start with `npm start`. Use `/api/health` for database readiness. The Node process needs an outbound connection to PostgreSQL and the selected mail provider.
-3. Connect `orluma.mariateslia.site`, configure the DNS record shown by the host, and wait for HTTPS. Set that exact `APP_URL` before sending invitations.
+3. Connect a domain you control, configure the DNS record shown by the host, and wait for HTTPS. Set that exact `APP_URL` before sending invitations.
 4. Verify the sending domain at the email provider. Disable open/click tracking for auth emails; do not overwrite unrelated MX or SPF records.
 5. Register the bootstrap account, confirm email through a real inbox, sign in, create the workspace and invite a second test account. Verify password recovery before inviting a wider team.
 6. Keep SSE unbuffered, with a proxy timeout above 60 seconds. Sessions/memberships are rechecked on events and 15-second heartbeats; the browser refreshes on focus/every 20 seconds. Permission changes send invalidations; subsequent reads enforce the new role.
 7. Configure provider monitoring, database backup retention and a restore drill. `/api/health` does not prove that mail was delivered. Monitor `mail_outbox` status counts and provider delivery failures without logging payloads.
 
 A fork is a separate installation. Teammates use one shared URL; forking code does not connect their databases.
+
+## Public product site
+
+The informational landing page is static in `site/` and publishes from the `main` branch using GitHub Actions at `https://mariiateslia.github.io/orluma/`. It does not host the application or receive workspace data. Its GitHub Pages hosting is separate from self-hosting Orluma. A team can fork the repository and replace the site links/content with its own installation details.
+
+The project does not promise a permanently free hosted service. The owner of each running installation chooses the host, mail provider and backup destination, and pays any resulting charges.
 
 ## Backup and restore
 

@@ -81,6 +81,7 @@ export type Expense = {
   voidReason: string | null;
   createdBy: string;
   createdAt: string;
+  source?: 'manual' | 'csv';
 };
 export type Allocation = { id: string; projectId: string; name: string; amountCents: number };
 export type Comment = {

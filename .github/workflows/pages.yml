@@ -1,0 +1,41 @@
+name: Publish Orluma landing page
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check static pages
+        run: |
+          test -f site/index.html
+          test -f site/self-hosting.html
+          test -f site/styles.css
+          test -f site/assets/orluma-mark.svg
+          test -f site/assets/stone-fog.jpg
+          ! rg -n 'orluma\.mariateslia\.site|\.env|RESEND_API_KEY|DATABASE_URL' site
+          ! rg -n 'href="/(?!/)"|src="/(?!/)' site --pcre2
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

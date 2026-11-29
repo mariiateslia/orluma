@@ -1,36 +1,37 @@
-# Production foundation and launch plan
+# Free-first open-source launch
 
-## Status — November 23, 2026
+## Product direction
 
-The `feature/postgres-auth-finance` branch implements steps 1–2 locally: PostgreSQL, Better Auth, verified registration, password recovery, email invitations and server-enforced financial access. It preserves the approved soft-oval background and compact two-form logo. This is a local implementation milestone, not a deployed production service.
+Orluma is an MIT-licensed self-hosted workspace for small teams. The project does not charge per seat or operate a permanent hosted SaaS as part of this release. Each team chooses whether to run the app locally or host its own shared instance. Infrastructure, real email delivery and off-site backups can cost money and remain the operator’s responsibility.
 
-There are no production Render/Resend resources configured, no DNS changes, and no live Plaid integration. No paid subscriptions were started. Maria selected `orluma.mariateslia.site` for the first shared beta.
+The static product landing page and self-hosting guide publish from `site/` through GitHub Actions at `https://mariiateslia.github.io/orluma/`. Primary calls to action lead to the public source repository and setup guide. The personal hosted preview is not presented as a durable service.
 
-## Implemented in this branch
+## Current product scope
 
-- PostgreSQL migrations and pooled async access; serializable financial/ownership transactions.
-- Better Auth inside Express; confirmed email, secure sessions, expiring one-use password reset and session revocation.
-- Durable encrypted email queue with SMTP and Resend adapters; invitation creation queues mail atomically.
-- Email-bound, expiring invitations accepted only by a verified identity.
-- Owner/admin finance, member own-request finance, viewer work-only access across API reads/mutations/comments/exports and response redaction.
-- Read-only SQLite import into an empty PostgreSQL target, backup/restore and emergency operator recovery.
-- Local setup, Compose definition, CI definition and synthetic-data API/browser verification.
+- Projects, tasks, shared documents, budgets, spend requests, approvals and expense records.
+- CSV import of completed expenses, reviewed and mapped by the user. No connected bank, automatic sync, Plaid, payouts, cards or money movement.
+- PostgreSQL, in-app authentication and email delivery configurable for each installation.
+- Docker Compose for local development, PostgreSQL and local Mailpit. No paid accounts are needed for the local workflow.
 
-## Before the shared beta
+## Static site
 
-1. Review/merge the implementation and run hosted CI, including the container smoke job. Local Docker execution depends on an available Docker engine.
-2. Confirm a hosting/database quote and backup retention. Create one shared web instance and PostgreSQL in the same US region.
-3. Verify the sending subdomain and configure server secrets, `APP_URL`, bootstrap email, DNS and HTTPS. See [Maria’s setup](SETUP_FOR_MARIA_RU.md).
-4. Check registration, real email delivery, expiry/resend, password recovery and invitation acceptance on the deployed origin.
-5. Test roles in separate real sessions, monitor delivery failures and database errors, and complete a restore drill. Keep the previous SQLite installation untouched until any migration cutover is verified.
-6. Invite a small test team. Publish the supported scope and known limitations alongside the repository.
+GitHub Pages serves only product information. It has no backend, account system, analytics, beta data or application API. It uses relative asset links so it works from the `/orluma/` project path. `.github/workflows/pages.yml` checks the static files and publishes the `site/` artifact. Application checks remain in `.github/workflows/ci.yml`.
 
-## Next financial milestone
+## Current hosted preview and data protection
 
-USA, bank connection, transaction import and expense tracking. Implement Plaid Sandbox first, tenant-scoped bank connections and encrypted access-token storage, signed webhook validation, idempotent sync/retries, reconnect/disconnect, transaction matching and private receipts. Then obtain and price the appropriate Production access for the actual use case. See [BANK_IMPORT_V1.md](BANK_IMPORT_V1.md).
+The existing Orluma beta uses a temporary free Render PostgreSQL database scheduled to expire on **December 23, 2026**. It is a preview, not the supported hosting model, and no paid upgrade is automatic. Before expiration, an owner must download a protected workspace export through the authenticated Orluma Settings page and store it outside the public repository. The export contains workspace records and member names/emails but excludes login credentials and authentication records. It is useful for retaining project, task, document and finance data; it is not a full database backup and cannot restore sign-in accounts or sessions.
 
-Payouts, reimbursements through payment rails, card issuance and charging subscriptions are separate scope decisions. An approval or “record payment” action currently records a decision or external payment; it never moves money.
+The public repository must not contain the beta export, user records, service credentials, authentication secrets or production connection strings. The export should be stored in a private location with access limited to the owner. If a full backup is required, use the existing `pg_dump` backup procedure while the database is still available, and protect both the dump and `AUTH_SECRET` separately. Free preview infrastructure must not be upgraded automatically.
 
-## Ongoing limits
+## Next operating steps
 
-One app replica with process-local invalidations; no distributed event bus, MFA/SSO, attachment storage or independent security audit. Hosted pricing is not guaranteed by the open-source license. Self-hosters supply their own infrastructure and provider accounts.
+1. Complete CSV parser, API, duplicate-protection and role tests.
+2. Keep Docker Compose local setup and the self-hosting documentation aligned with tested setup behavior.
+3. Protectively export the current hosted beta before December 23. Confirm the private file exists and contains no bank credentials; do not commit it.
+4. Merge the source and landing page only after application CI and responsive/accessibility review pass.
+5. Enable GitHub Pages using GitHub Actions and confirm the `/orluma/` deployment.
+6. Invite self-hosters to report installation problems. Decide separately whether a permanent hosted service is worth the infrastructure, email, support and backup cost.
+
+## Responsibility and limits
+
+MIT grants rights to use, modify and distribute the code. It does not include hosting, support, uptime, independent security review, backups or email delivery. Orluma currently uses a process-local event bus and supports one app replica. Operators are responsible for PostgreSQL access, strong secrets, retention, backup recovery, monitoring and incident handling.

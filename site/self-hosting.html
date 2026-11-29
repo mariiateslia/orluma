@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#e7e7e5" />
+    <meta
+      name="description"
+      content="Run your own Orluma workspace. Local Docker Compose setup, production requirements, email and database notes."
+    />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Self-host Orluma</title>
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <a class="brand" href="./" aria-label="Orluma home"
+        ><img src="./assets/orluma-mark.svg" alt="" /><span>orluma</span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="./#workspace">Workspace</a
+        ><a href="./self-hosting.html" aria-current="page">Self-hosting</a
+        ><a href="https://github.com/mariiateslia/orluma">Source</a>
+      </nav>
+      <a class="button button-small" href="https://github.com/mariiateslia/orluma/fork"
+        >Fork on GitHub <span aria-hidden="true">↗</span></a
+      >
+    </header>
+    <main class="guide wrap">
+      <p class="eyebrow">SELF-HOSTING / START HERE</p>
+      <h1>Make it yours.</h1>
+      <p class="guide-lead">
+        Orluma is MIT licensed. There is no charge per team member. Your team chooses and pays for
+        any infrastructure it uses.
+      </p>
+      <div class="guide-grid">
+        <aside class="guide-index">
+          <span class="eyebrow">ON THIS PAGE</span><a href="#local">Run locally</a
+          ><a href="#production">Host a shared instance</a><a href="#financial">Financial scope</a
+          ><a href="#backups">Backups and responsibility</a>
+        </aside>
+        <div class="guide-content">
+          <section id="local">
+            <span class="guide-number">01</span>
+            <h2>Run locally</h2>
+            <p>
+              Requirements: Git, Node.js 24 and Docker with Compose. Local setup runs PostgreSQL and
+              Mailpit in containers. Mailpit catches confirmation and invitation emails on your
+              machine.
+            </p>
+            <p class="command-line">
+              <code>git clone https://github.com/mariiateslia/orluma.git</code><br /><code
+                >cd orluma</code
+              ><br /><code>npm ci</code><br /><code>npm run setup:local</code><br /><code
+                >docker compose up --build -d</code
+              >
+            </p>
+            <p>
+              Open <a href="http://localhost:3000">http://localhost:3000</a> and the local inbox at
+              <a href="http://localhost:8025">http://localhost:8025</a>. Local development does not
+              require a paid hosting or email account.
+            </p>
+            <div class="guide-callout">
+              Keep your generated <code>.env</code> private. The local database lives in a Docker
+              volume; <code>docker compose down -v</code> deletes that volume.
+            </div>
+          </section>
+          <section id="production">
+            <span class="guide-number">02</span>
+            <h2>Host a shared instance</h2>
+            <p>
+              For a team using one URL, provide a Node.js service, PostgreSQL database, HTTPS domain
+              and a mail transport that can deliver to real inboxes. Configure secrets on the host,
+              set <code>APP_URL</code> and <code>BOOTSTRAP_EMAIL</code>, then build with
+              <code>npm ci &amp;&amp; npm run build</code> and start with <code>npm start</code>.
+            </p>
+            <p>
+              Use one app replica for now: live refresh events are process-local. Choose a provider
+              and plan that match your traffic, restore needs and data location. Hosting can be free
+              for a trial or may cost money; the MIT license does not include hosting, email
+              delivery or backups.
+            </p>
+            <a
+              class="inline-link"
+              href="https://github.com/mariiateslia/orluma/blob/main/docs/SELF_HOSTING.md"
+              >Read the full operations guide on GitHub ↗</a
+            >
+          </section>
+          <section id="financial">
+            <span class="guide-number">03</span>
+            <h2>What the money features do</h2>
+            <p>
+              Orluma can plan project budgets, request and approve spending, record external
+              payments, and import completed expenses from a bank-exported CSV. CSV column mapping
+              and review happen in your browser. The app stores the resulting expense details and a
+              one-way fingerprint used to skip duplicate imports.
+            </p>
+            <ul>
+              <li>No bank account connection or automatic transaction sync.</li>
+              <li>No Plaid or other paid banking API.</li>
+              <li>No payouts, card issuance or money transfers.</li>
+              <li>Payments are recorded after they happen outside Orluma.</li>
+            </ul>
+            <p>
+              The original CSV file and bank credentials are not stored by the importer. Your own
+              infrastructure provider may keep normal service logs.
+            </p>
+          </section>
+          <section id="backups">
+            <span class="guide-number">04</span>
+            <h2>Back up what you run</h2>
+            <p>
+              You operate the installation and choose its retention period, access controls,
+              monitoring and recovery process. PostgreSQL data and authentication records are
+              sensitive. Keep database backups and the authentication secret separate from source
+              control, and test restoring to a new database before relying on a backup.
+            </p>
+            <p><code>npm run backup -- /private/backups/orluma.dump</code></p>
+            <p>
+              See the repository’s
+              <a
+                href="https://github.com/mariiateslia/orluma/blob/main/docs/SELF_HOSTING.md#backup-and-restore"
+                >backup and restore steps</a
+              >
+              before updating a live instance.
+            </p>
+          </section>
+          <section class="guide-end">
+            <h2>Ready to make a copy?</h2>
+            <p>Fork Orluma, review the code and decide how your team wants to run it.</p>
+            <a class="button button-dark" href="https://github.com/mariiateslia/orluma/fork"
+              >Fork on GitHub ↗</a
+            >
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer wrap">
+      <a class="brand" href="./"
+        ><img src="./assets/orluma-mark.svg" alt="" /><span>orluma</span></a
+      >
+      <p>Open source, self-hosted, yours to shape.</p>
+      <div>
+        <a href="./">Home</a
+        ><a href="https://github.com/mariiateslia/orluma/blob/main/LICENSE">MIT license</a
+        ><a href="https://github.com/mariiateslia/orluma">GitHub</a>
+      </div>
+      <small>Orluma records expenses and decisions. Payments happen outside the app.</small>
+    </footer>
+  </body>
+</html>
