@@ -4,7 +4,7 @@ A shared place to move things forward. An open-source workspace for small teams:
 
 ![Project budget with fictional sample data](docs/images/budget.png)
 
-**PostgreSQL / verified-email beta, in development.** This branch adds the production foundation to v0.1; it has not been deployed to a public service. The application is self-hosted, without per-seat billing. Operators pay for their own hosting and email delivery.
+Orluma is a self-hosted, open-source workspace for small teams. The code is MIT licensed and has no per-seat charge. Teams choose where to run it and are responsible for the cost and operation of their own hosting, email delivery and backups. The public product site and setup guide are at [mariiateslia.github.io/orluma](https://mariiateslia.github.io/orluma/).
 
 ## What works
 
@@ -14,6 +14,7 @@ A shared place to move things forward. An open-source workspace for small teams:
 - Workspaces with owner, admin, member and viewer permissions, enforced by the API.
 - Projects, task lists and boards, assignments, comments, Markdown documents and version conflict recovery.
 - Project budgets, category allocations, requests with a separate approver, recorded expenses and activity.
+- Completed expense import from bank CSVs with manual column mapping, row review, project/category assignment and duplicate protection. No bank connection is made.
 - Server-sent invalidations and refresh fallback for small-team collaboration.
 - Stone & Fog visuals, bundled fonts and artwork, responsive controls and reduced-motion support.
 
@@ -33,7 +34,7 @@ The setup command creates random database/authentication secrets in a private, i
 
 For native Node development, start PostgreSQL and Mailpit (e.g. `docker compose up -d postgres mailpit`), then `npm run dev`. Vite runs at http://127.0.0.1:5173 and proxies the API to `PORT` from `.env`. A production-style local build uses `npm run build && npm start` at `APP_URL`.
 
-See [self-hosting, migration and recovery](docs/SELF_HOSTING.md), [Maria’s service setup](docs/SETUP_FOR_MARIA_RU.md), and [architecture](docs/ARCHITECTURE.md).
+See the [self-hosting, migration and recovery guide](docs/SELF_HOSTING.md), [CSV expense import scope](docs/BANK_IMPORT_V1.md), and [architecture](docs/ARCHITECTURE.md).
 
 ## Access to financial data
 
@@ -47,6 +48,7 @@ See [self-hosting, migration and recovery](docs/SELF_HOSTING.md), [Maria’s ser
 | Record an approved request as paid                     | Yes                                | Own request       | No     |
 | Review a request                                       | Assigned reviewer, never their own | No                | No     |
 | Manage budgets, record/void expenses, export workspace | Yes                                | No                | No     |
+| Import expense CSVs                                    | Yes                                | No                | No     |
 | Invite members/viewers                                 | Yes                                | No                | No     |
 | Invite admins, change roles, remove other members      | Owner only                         | No                | No     |
 
@@ -62,7 +64,7 @@ Available = project budget − active recorded expenses − approved commitments
 
 Approval reserves a planning amount atomically. Recording a payment moves it from reserved to spent once. Actual spending can exceed a budget and is displayed as a shortfall; new approvals cannot overcommit it. Allocations organize a budget, rather than enforce category caps. The contour rings are decorative, not forecasts.
 
-Orluma currently records payments made elsewhere. **Bank connection and transaction import are not implemented in this branch.** The agreed next financial release targets US bank import and expense tracking; see [scope](docs/BANK_IMPORT_V1.md). There are no payouts, corporate cards or subscription charges.
+Orluma records payments made elsewhere and can import completed expenses from a bank-exported CSV. The original file is parsed in the browser and is not uploaded or retained. Only normalized expense records and one-way duplicate fingerprints are stored. There is **no bank connection, automatic sync, Plaid integration, payout, card, money transfer or subscription billing**. See [CSV import scope](docs/BANK_IMPORT_V1.md).
 
 ## Privacy and operations
 
@@ -70,7 +72,7 @@ Team records, accounts and sessions live in the operator’s PostgreSQL database
 
 No analytics or AI calls are made by the app. Email content goes to the configured email provider; hosting and providers can retain technical logs. Workspace JSON exports exclude authentication records; full database backups contain sensitive team/authentication data.
 
-This beta has automated checks, but no independent security audit, SSO, MFA, private attachments, character-level live document editing, account-deletion UI or multi-instance event bus. Deployment, backup scheduling, monitoring and incident handling remain operator responsibilities.
+This project has automated checks, but no independent security audit, SSO, MFA, private attachments, character-level live document editing, account-deletion UI or multi-instance event bus. Deployment, backup scheduling, monitoring and incident handling remain operator responsibilities. The project does not promise a hosted service or free permanent hosting.
 
 ## Verify and contribute
 
@@ -87,7 +89,7 @@ npm run format:check
 
 API tests use random schemas; operations tests create and remove disposable databases. Browser tests run two isolated sessions and a separate loopback-only email capture server, excluded from the production API. CI also defines a container startup/restart smoke test. Local execution of that job requires Docker.
 
-Fork, create a branch and submit a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). No paid account is required for local development.
+Fork, create a branch and submit a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). No paid account is required for local development. Persistent shared hosting, real email delivery and off-site backups may require paid providers.
 
 ## License and credits
 

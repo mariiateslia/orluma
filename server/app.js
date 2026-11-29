@@ -1171,6 +1171,86 @@ export async function createApplication(options = {}) {
     await notify(project.workspace_id);
     res.status(201).json({ expense: await one(db, 'expenses', expenseId) });
   });
+  app.post('/api/expenses/import', async (req, res) => {
+    const input = schema.expenseImportInput.parse(req.body);
+    const created = [];
+    const duplicates = [];
+    let workspaceId;
+    await transaction(db, async () => {
+      for (const [index, row] of input.rows.entries()) {
+        const { project } = await projectContext(row.projectId, req.user.id, ADMINS);
+        if (!workspaceId) workspaceId = project.workspace_id;
+        assert(
+          project.workspace_id === workspaceId,
+          400,
+          'All imported rows must belong to one workspace.',
+          'mixed_workspaces',
+          { row: index + 1 },
+        );
+        assert(
+          project.currency === row.currency,
+          422,
+          `Row ${index + 1} uses ${row.currency}, but ${project.name} uses ${project.currency}.`,
+          'currency_mismatch',
+          { row: index + 1, expected: project.currency, received: row.currency },
+        );
+        const fingerprint = digest(
+          [
+            project.workspace_id,
+            row.sourceAccount.toLowerCase(),
+            row.sourceReference ||
+              `${row.paidOn}\0${row.title.toLowerCase()}\0${row.amountCents}\0${row.currency}`,
+            row.duplicateOccurrence,
+          ].join('\0'),
+        );
+        const existing = await db
+          .prepare('SELECT id FROM expense_import_rows WHERE workspace_id=? AND fingerprint=?')
+          .get(workspaceId, fingerprint);
+        if (existing) {
+          duplicates.push(index + 1);
+          continue;
+        }
+        const expenseId = id();
+        await db
+          .prepare(
+            "INSERT INTO expenses(id,workspace_id,project_id,title,amount_cents,category,paid_on,note,source,created_by,created_at) VALUES(?,?,?,?,?,?,?,'','csv',?,?)",
+          )
+          .run(
+            expenseId,
+            workspaceId,
+            project.id,
+            row.title,
+            row.amountCents,
+            row.category,
+            row.paidOn,
+            req.user.id,
+            now(),
+          );
+        await db
+          .prepare(
+            'INSERT INTO expense_import_rows(id,workspace_id,fingerprint,expense_id,created_at) VALUES(?,?,?,?,?)',
+          )
+          .run(id(), workspaceId, fingerprint, expenseId, now());
+        created.push(expenseId);
+      }
+      if (created.length)
+        await changed(
+          workspaceId,
+          req,
+          'imported',
+          'expense',
+          created[0],
+          `Imported ${created.length} expense${created.length === 1 ? '' : 's'} from a bank CSV`,
+        );
+    });
+    if (created.length) await notify(workspaceId);
+    res.status(201).json({
+      imported: created.length,
+      duplicates: duplicates.length,
+      skippedRows: duplicates,
+      expenses: await Promise.all(created.map((expenseId) => one(db, 'expenses', expenseId))),
+    });
+  });
   app.post('/api/expenses/:expenseId/void', async (req, res) => {
     const { reason } = z.object({ reason: z.string().trim().min(1).max(2000) }).parse(req.body);
     let workspaceId;

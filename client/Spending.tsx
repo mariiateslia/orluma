@@ -8,6 +8,7 @@ import {
   FileText,
   CircleCheck,
   Pencil,
+  Upload,
 } from 'lucide-react';
 import { api, dateLabel, money, today } from './api';
 import { useApp } from './context';
@@ -25,6 +26,7 @@ import {
 import { ExpenseDialog, ProjectDialog, RequestDialog, ReasonDialog } from './forms';
 import { ProjectTabs } from './Work';
 import type { Project, SpendRequest, Expense } from './types';
+import { CsvImport } from './CsvImport';
 
 export function RequestCard({ project }: { project?: Project }) {
   const { data, user, admin, go, canEdit } = useApp();
@@ -427,6 +429,7 @@ export function SpendingPage() {
   const { data, go, canEdit, admin } = useApp();
   const [request, setRequest] = useState(false);
   const [expense, setExpense] = useState(false);
+  const [csvImport, setCsvImport] = useState(false);
   const projects = data.projects.filter((p) => !p.archived);
   return (
     <>
@@ -440,6 +443,11 @@ export function SpendingPage() {
         }
         actions={
           <>
+            {admin && projects.length > 0 && (
+              <button className="button" onClick={() => setCsvImport(true)}>
+                <Upload /> Import bank CSV
+              </button>
+            )}
             {admin && projects.length > 0 && (
               <button className="button" onClick={() => setExpense(true)}>
                 Record payment
@@ -489,6 +497,7 @@ export function SpendingPage() {
       )}
       {request && <RequestDialog onClose={() => setRequest(false)} />}
       {expense && <ExpenseDialog onClose={() => setExpense(false)} />}
+      {csvImport && <CsvImport onClose={() => setCsvImport(false)} />}
     </>
   );
 }
