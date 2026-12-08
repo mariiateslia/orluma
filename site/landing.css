@@ -1027,7 +1027,7 @@ a.rail:hover .rail-pill i {
   display: grid;
   gap: 4px;
   padding: 4px;
-  border-radius: 30px;
+  border-radius: 26px; /* pill radius (22) + padding (4) */
   background: #cdcdcc;
   box-shadow:
     inset 0 2px 4px rgba(0, 0, 0, 0.12),
