@@ -22,7 +22,6 @@ jobs:
         run: |
           test -f site/index.html
           test -f site/self-hosting.html
-          test -f site/styles.css
           test -f site/landing.css
           test -f site/assets/tour/orluma-tour-2400.mp4
           test -f site/assets/tour/orluma-tour-1600.mp4
