@@ -301,7 +301,7 @@ export function ProjectOverview({ project }: { project: Project }) {
         }
       />
       <ProjectTabs project={project} active="overview" />
-      {project.archived && (
+      {Boolean(project.archived) && (
         <div className="notice">
           This project is archived. Restore it from Projects to make changes.
         </div>

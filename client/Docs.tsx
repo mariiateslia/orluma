@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { FileText, Pencil, Plus, Archive, CircleCheck, Save } from 'lucide-react';
 import { api, ApiError, dateLabel } from './api';
 import { useApp } from './context';
@@ -365,13 +366,14 @@ export function DocumentPage({ document }: { document: Document }) {
               rows={20}
             />
             <small id="document-content-hint">
-              Markdown supports headings, lists and links. Changes are saved when you choose Save
-              document.
+              Markdown supports headings, lists, checklists (- [ ] item) and links. Changes are
+              saved when you choose Save document.
             </small>
           </div>
         ) : (
           <div className="markdown-body">
             <Markdown
+              remarkPlugins={[remarkGfm]}
               components={{
                 img: ({ alt }) => <span className="muted">[Image: {alt || 'attachment'}]</span>,
               }}
