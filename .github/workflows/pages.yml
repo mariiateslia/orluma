@@ -23,6 +23,9 @@ jobs:
           test -f site/index.html
           test -f site/self-hosting.html
           test -f site/styles.css
+          test -f site/landing.css
+          test -f site/assets/tour/orluma-tour-2400.mp4
+          test -f site/assets/tour/orluma-tour-1600.mp4
           test -f site/assets/orluma-mark.svg
           test -f site/assets/stone-fog.jpg
           test -f site/assets/favicon_orluma_light.svg
@@ -30,8 +33,12 @@ jobs:
           test -f site/assets/fonts/archivo-latin-standard-normal.woff2
           test -f site/assets/fonts/archivo-latin-ext-standard-normal.woff2
           test -f site/assets/fonts/Archivo-OFL.txt
-          ! rg -n 'orluma\.mariateslia\.site|\.env|RESEND_API_KEY|DATABASE_URL' site
-          ! rg -n 'href="/(?!/)"|src="/(?!/)' site --pcre2
+          if rg -n 'orluma\.mariateslia\.site|RESEND_API_KEY|DATABASE_URL|postgres(ql)?://|re_[A-Za-z0-9]{20,}' site; then
+            echo 'Private URL or secret-like value found in site/'; exit 1
+          fi
+          if rg -n 'href="/(?!/)|src="/(?!/)' site --pcre2; then
+            echo 'Root-absolute path breaks the /orluma/ project path'; exit 1
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

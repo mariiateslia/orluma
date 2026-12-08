@@ -6,7 +6,7 @@ test('GitHub Pages landing works at the project path on mobile, tablet and deskt
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('http://127.0.0.1:45901/orluma/');
-    await expect(page.getByRole('heading', { name: /Your work\./ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /Your work/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /Fork on GitHub/ }).first()).toHaveAttribute(
       'href',
       'https://github.com/mariiateslia/orluma/fork',
