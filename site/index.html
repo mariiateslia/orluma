@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#d8d8d8" />
+    <meta name="theme-color" content="#0e0e0e" />
     <meta
       name="description"
-      content="Orluma is an open-source workspace for small teams. Bring projects, docs and spending into one self-hosted space."
+      content="Orluma is an open-source workspace for small teams. Projects, documents and spending in one self-hosted space."
     />
     <link
       rel="preload"
@@ -27,317 +27,507 @@
       type="image/svg+xml"
       media="(prefers-color-scheme: light)"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="canonical" href="https://mariiateslia.github.io/orluma/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Orluma" />
+    <meta property="og:title" content="Orluma — work, in context" />
+    <meta
+      property="og:description"
+      content="An open-source workspace for small teams. Projects, tasks, documents and spending in one self-hosted space."
+    />
+    <meta property="og:url" content="https://mariiateslia.github.io/orluma/" />
+    <meta property="og:image" content="https://mariiateslia.github.io/orluma/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Orluma: your work, in context. The Orluma home screen beside the wordmark."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./landing.css" />
     <title>Orluma — work, in context</title>
   </head>
   <body>
+    <!-- Shared shapes -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="brackets" viewBox="0 0 100 100">
+          <path
+            d="M10 30V18a8 8 0 0 1 8-8h12M70 10h12a8 8 0 0 1 8 8v12M90 70v12a8 8 0 0 1-8 8H70M30 90H18a8 8 0 0 1-8-8V70"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="mark" viewBox="0 0 28 32">
+          <g transform="translate(-9.823635 -7.835273) scale(0.023276634)">
+            <path
+              d="M 1176.95 396.424 C 1180.8 395.88 1190.65 395.895 1194.8 395.907 C 1271.72 396.128 1352.9 412.43 1409.52 468.589 C 1464.66 523.28 1496.59 624.477 1498.12 701.22 C 1499.24 756.782 1475.22 815.328 1434.53 853.858 C 1330.28 952.577 1163.3 961.508 1028.030 971.648 C 966.524 976.258 908.255 982.233 847.281 981.932 C 758.03 981.616 660.574 956.616 592.801 896.198 C 556.026 863.414 527.829 820.826 525.309 770.491 C 522.585 716.081 551.72 665.076 587.217 626 C 682.871 520.703 883.716 444.636 1019.85 415.974 C 1071.88 405.019 1123.89 398.976 1176.95 396.424 z"
+            />
+            <path
+              fill-rule="evenodd"
+              d="M 1187.61 997.433 C 1222.78 995.753 1258.02 996.491 1293.09 999.642 C 1521.78 1020.71 1655.85 1132.98 1540.23 1366.01 C 1490.36 1466.52 1429.7 1541.9 1326.52 1592.18 C 1236.62 1635.99 1147.59 1647.96 1048.5 1651.25 C 989.014 1653.18 929.463 1651.19 870.239 1645.28 C 766.457 1633.89 626.771 1606.98 544.54 1538.45 C 435.347 1447.46 444.411 1247.94 536.34 1147.66 C 619.613 1056.91 771.334 1019.07 891.111 1018.99 C 992.543 1018.92 1087.2 1003.35 1187.61 997.433 z M 1273.59 1141.42 C 1311.84 1140.29 1344.91 1148.3 1376.49 1170.85 C 1405.72 1191.74 1425.24 1223.6 1430.56 1259.14 C 1446.74 1361.27 1351.32 1448.67 1256.83 1463.08 C 1175.360 1474.42 1101.22 1402.3 1095.98 1323.22 C 1093.14 1280.32 1113.88 1239.21 1142.04 1208.12 C 1175.81 1170.83 1222.83 1144.4 1273.59 1141.42 z"
+            />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="topbar wrap">
-      <a class="brand" href="./" aria-label="Orluma home">
-        <img src="./assets/orluma-mark.svg" alt="" /><span>orluma</span>
+
+    <header class="nav" data-nav>
+      <a class="nav-brand" href="./" aria-label="Orluma home">
+        <svg class="mark" aria-hidden="true"><use href="#mark" /></svg>
+        <span>ORLUMA</span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href="#workspace">The workspace</a>
-        <a href="#self-host">Make it yours</a>
-        <a href="https://github.com/mariiateslia/orluma">Source</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#workspace">Workspace</a>
+        <a href="#access">Access</a>
+        <a href="./self-hosting.html">Self-hosting</a>
       </nav>
-      <a class="button primary button-small" href="https://github.com/mariiateslia/orluma/fork">
-        Fork on GitHub <span class="arrow" aria-hidden="true">↗</span>
+      <a class="rail rail-sm" href="https://github.com/mariiateslia/orluma/fork">
+        <span class="knob knob-sm" aria-hidden="true">+</span>
+        <span class="rail-pill">Fork on GitHub</span>
       </a>
     </header>
 
     <main id="main">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow"><span class="status-dot"></span>Open source / Made for small teams</p>
-          <h1 id="hero-title"><span>Your work.</span><br />In context.</h1>
-          <p class="hero-sub">
-            Projects, tasks, documents and spending — together in a workspace your team can own.
+      <!-- 01 · HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <img src="./assets/stone-fog.jpg" alt="" data-parallax />
+        </div>
+        <div class="hero-fog" aria-hidden="true"></div>
+
+        <p class="caption hero-intro" data-reveal>
+          An open-source workspace<br />for small teams. Projects,<br />documents and spending.
+        </p>
+
+        <div class="hero-center">
+          <h1 id="hero-title" class="duo duo-xl" data-reveal>
+            <span class="duo-soft">Your work</span>
+            <span>In context</span>
+          </h1>
+          <p class="caption caption-center" data-reveal style="--d: 120ms">
+            Less time chasing the plan.<br />More time moving the work<br />that matters.
           </p>
-          <div class="hero-actions">
-            <a class="button primary" href="https://github.com/mariiateslia/orluma/fork">
-              Fork Orluma <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="button" href="./self-hosting.html">Self-hosting guide</a>
-          </div>
-          <div class="hero-meta" aria-label="License and hosting details">
-            <span>MIT license</span><span>No per-seat fees</span><span>Run it your way</span>
-          </div>
         </div>
 
-        <div class="hero-stage" data-reveal style="--reveal-delay: 100ms">
-          <div class="stage-note stage-note-top">
-            <span>ONE SHARED WORKSPACE</span><span>01 / 03</span>
+        <div class="scan hero-scan" aria-hidden="true" data-reveal style="--d: 260ms">
+          <svg><use href="#brackets" /></svg><span>MIT</span>
+        </div>
+
+        <div class="hero-foot">
+          <p class="caption">Orluma. Self-hosted<br />team workspace</p>
+          <a class="rail" href="https://github.com/mariiateslia/orluma/fork">
+            <span class="knob" aria-hidden="true">+</span>
+            <span class="rail-pill">Fork Orluma</span>
+          </a>
+          <p class="caption caption-right">(01)<br />Scroll</p>
+        </div>
+      </section>
+
+      <!-- 02 · SHOWCASE (dark) -->
+      <section class="dark showcase" id="workspace" aria-labelledby="showcase-title">
+        <div class="showcase-head">
+          <div>
+            <p class="caption muted">(02) The workspace</p>
+            <h2 id="showcase-title" class="duo duo-lg">
+              <span class="duo-soft">A little</span>
+              <span>Clarity</span>
+            </h2>
           </div>
-          <div class="app-preview" role="img" aria-label="Preview of an Orluma project workspace">
-            <aside class="preview-rail" aria-hidden="true">
-              <span class="preview-brand"><img src="./assets/orluma-mark.svg" alt="" /></span>
-              <span class="rail-active">01</span><span>02</span><span>03</span><span>04</span>
-              <span class="rail-bottom"></span>
-            </aside>
-            <div class="preview-main">
-              <div class="preview-topline">
-                <span>Maria <i>/</i> Sample workspace</span><span class="avatar">M</span>
-              </div>
-              <div class="preview-heading">
-                <div>
-                  <p class="eyebrow">PROJECT / IN PROGRESS</p>
-                  <h2>Website launch</h2>
-                  <p>Bring the launch plan and the work together.</p>
-                </div>
-                <span class="project-status"><b></b>In progress</span>
-              </div>
-              <div class="preview-tabs">
-                <span class="selected">Overview</span><span>Tasks</span><span>Docs</span
-                ><span>Budget</span>
-              </div>
-              <div class="preview-body">
-                <div class="preview-work">
-                  <div class="preview-section-title">
-                    <span>PROJECT LINKS</span><span>TASK + DOC</span>
-                  </div>
-                  <div class="preview-task">
-                    <span class="task-check"></span
-                    ><span
-                      ><b>Approve launch messaging</b><small>Today · Website launch</small></span
-                    ><span class="task-state">In progress</span>
-                  </div>
-                  <div class="preview-doc">
-                    <span class="doc-symbol">D</span
-                    ><span
-                      ><b>Website launch brief</b
-                      ><small>Shared document · Edited today</small></span
-                    ><span class="doc-version">v03</span>
-                  </div>
-                </div>
-                <div class="preview-budget">
-                  <div class="budget-orbit orbit-one"></div>
-                  <div class="budget-orbit orbit-two"></div>
-                  <div class="budget-core">
-                    <span class="eyebrow">AVAILABLE TO COMMIT</span><strong>$4,980</strong
-                    ><small>of $5,000 project budget</small>
-                  </div>
-                  <div class="budget-foot">
-                    <span><b></b> $20 reserved</span><span>USD</span>
-                  </div>
-                </div>
-              </div>
-              <div class="preview-connection">
-                <span>Task</span><i></i><span>Brief</span><i></i><span>Budget</span>
-              </div>
+          <p class="caption showcase-lede">
+            Projects, tasks, documents<br />and budgets in one quiet view.<br />This is Orluma,
+            exactly as it ships.
+          </p>
+        </div>
+        <figure class="screen screen-hero tour" data-reveal data-tour>
+          <video
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="./assets/screens/home.jpg"
+            width="2400"
+            height="1500"
+            aria-label="A 40-second tour of Orluma: home, a project, tasks, documents, budget, team spending and the team page"
+          >
+            <source
+              src="./assets/tour/orluma-tour-2400.mp4"
+              type="video/mp4"
+              media="(min-width: 1100px)"
+            />
+            <source src="./assets/tour/orluma-tour-1600.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <div class="tour-bar" data-reveal>
+          <button class="knob tour-toggle" type="button" aria-label="Play tour" data-tour-toggle>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path class="tour-play" d="M5 3.5v9l7.5-4.5z" />
+              <path class="tour-pause" d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" />
+            </svg>
+          </button>
+          <ol class="tour-chapters" aria-label="Tour chapters">
+            <li><button type="button" data-t="0">Home</button></li>
+            <li><button type="button" data-t="3.2">Projects</button></li>
+            <li><button type="button" data-t="7.2">Tasks</button></li>
+            <li><button type="button" data-t="15">Docs</button></li>
+            <li><button type="button" data-t="22.1">Budget</button></li>
+            <li><button type="button" data-t="29.25">Spending</button></li>
+            <li><button type="button" data-t="35.1" data-end="37.86">Team</button></li>
+          </ol>
+        </div>
+        <ul class="principle-list caption">
+          <li><span>01</span>One connected workspace</li>
+          <li><span>02</span>Your data, your database</li>
+          <li><span>03</span>Your choice of hosting</li>
+        </ul>
+      </section>
+
+      <!-- 03 · FEATURES (light) -->
+      <section class="light features" aria-labelledby="features-title">
+        <div class="features-head">
+          <p class="caption">(03) Inside Orluma</p>
+          <h2 id="features-title" class="duo duo-lg ink">
+            <span class="duo-soft">Work, in</span>
+            <span>Context</span>
+          </h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature" data-reveal>
+            <div class="feature-copy">
+              <span class="caption feature-num">01</span>
+              <h3 class="duo duo-sm ink">
+                <span class="duo-soft">Project</span> <span>Tasks</span>
+              </h3>
+              <p class="caption muted">
+                Lists and boards with owners, dates and status. Every next step stays visible.
+              </p>
             </div>
-          </div>
-          <div class="stage-note stage-note-bottom">
-            <span>PROJECTS / TASKS / DOCS / SPENDING</span><span>MADE TO FIT</span>
-          </div>
+            <figure class="screen screen-crop">
+              <img
+                src="./assets/screens/project-board.jpg"
+                width="1800"
+                height="1347"
+                alt="Project tasks board with To do, In progress and Done columns"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+
+          <article class="feature" data-reveal style="--d: 80ms">
+            <div class="feature-copy">
+              <span class="caption feature-num">02</span>
+              <h3 class="duo duo-sm ink">
+                <span class="duo-soft">Shared</span> <span>Documents</span>
+              </h3>
+              <p class="caption muted">
+                Markdown briefs and decisions next to the tasks they explain, with version conflict
+                recovery.
+              </p>
+            </div>
+            <figure class="screen screen-crop">
+              <img
+                src="./assets/screens/doc-open.jpg"
+                width="1800"
+                height="1347"
+                alt="The Website launch brief document"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+
+          <article class="feature" data-reveal>
+            <div class="feature-copy">
+              <span class="caption feature-num">03</span>
+              <h3 class="duo duo-sm ink">
+                <span class="duo-soft">Project</span> <span>Budget</span>
+              </h3>
+              <p class="caption muted">
+                Exact cents, one currency per project. Approvals reserve money before it is spent.
+              </p>
+            </div>
+            <figure class="screen screen-crop">
+              <img
+                src="./assets/screens/project-budget.jpg"
+                width="1800"
+                height="1347"
+                alt="Project budget: $3,200 available to commit of a $5,000 budget, with a request awaiting review"
+                loading="lazy"
+              />
+            </figure>
+          </article>
+
+          <article class="feature" data-reveal style="--d: 80ms">
+            <div class="feature-copy">
+              <span class="caption feature-num">04</span>
+              <h3 class="duo duo-sm ink">
+                <span class="duo-soft">Team</span> <span>Spending</span>
+              </h3>
+              <p class="caption muted">
+                Requests, approvals and recorded payments. Import completed expenses from a bank CSV
+                — no bank connection.
+              </p>
+            </div>
+            <figure class="screen screen-crop">
+              <img
+                src="./assets/screens/spending.jpg"
+                width="1800"
+                height="1347"
+                alt="Team spending: requests awaiting approval, a reserved approval and a recorded payment"
+                loading="lazy"
+              />
+            </figure>
+          </article>
         </div>
       </section>
 
-      <section class="trust-strip wrap" aria-label="Orluma principles" data-reveal>
-        <p><span>01</span> One connected workspace</p>
-        <p><span>02</span> Your data, your database</p>
-        <p><span>03</span> Your choice of hosting</p>
+      <!-- 04 · SAFE ACCESS (dark) -->
+      <section class="dark access" id="access" aria-labelledby="access-title">
+        <div class="access-copy">
+          <h2 id="access-title" class="duo duo-md">
+            <span class="duo-soft">Safe</span>
+            <span>Access</span>
+          </h2>
+          <p class="caption">Safe access to your<br />team’s space.</p>
+        </div>
+
+        <figure class="screen access-screen" data-reveal>
+          <img
+            src="./assets/screens/signin.jpg"
+            width="2400"
+            height="1500"
+            alt="Orluma sign-in screen"
+            loading="lazy"
+          />
+        </figure>
+
+        <ul class="access-notes">
+          <li data-reveal>
+            <span class="caption muted">(A)</span>
+            <p>Email confirmation, sign-in and one-use password recovery that revokes sessions.</p>
+          </li>
+          <li data-reveal>
+            <span class="caption muted">(B)</span>
+            <p>Owner, admin, member and viewer. Every permission is enforced by the API.</p>
+          </li>
+          <li data-reveal>
+            <span class="caption muted">(C)</span>
+            <p>Spending requests are approved by a separate reviewer — never by the requester.</p>
+          </li>
+          <li data-reveal>
+            <span class="caption muted">(D)</span>
+            <p>No bank credentials, no analytics, no AI calls. Payments happen outside Orluma.</p>
+          </li>
+        </ul>
       </section>
 
-      <section class="section wrap" id="workspace">
-        <div class="section-intro" data-reveal>
-          <p class="eyebrow">A SMALL TEAM’S DAILY SPACE</p>
-          <div class="section-title-row">
-            <h2>Keep the work<br />connected.</h2>
-            <p>
-              The plan, the conversation and the cost of work belong close together. Orluma gives a
-              small team one shared place to move a project forward.
+      <!-- 05 · FORK (dark) -->
+      <section class="dark fork" id="fork" aria-labelledby="fork-title">
+        <div class="fork-pill" data-reveal>
+          <img
+            class="fork-pill-art"
+            src="./assets/art/chrome-pebble.png"
+            width="360"
+            height="360"
+            alt=""
+            loading="lazy"
+          />
+          <div>
+            <p class="fork-pill-title">Open source</p>
+            <p class="caption">
+              Code you can read, fork and change. Run it on your own server and keep your team’s
+              work in your own database.
             </p>
           </div>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card" data-reveal>
-            <div class="feature-top">
-              <span>01 / PROJECTS</span>
-            </div>
-            <div class="module-project">
-              <div class="module-heading">
-                <span class="eyebrow">SAMPLE WORKSPACE / PROJECT</span
-                ><span class="module-status"><b></b>In progress</span>
-              </div>
-              <h3>Website launch</h3>
-              <p>Plan the work. Keep every next step visible.</p>
-              <div class="progress-track"><i></i></div>
-              <div class="module-meta">
-                <span>5 tasks</span><span>2 docs</span><span>Due Dec 12</span>
-              </div>
-            </div>
-            <div class="feature-caption">
-              <h3>Projects with the context intact.</h3>
-              <p>Bring tasks, shared documents and a project budget into the same view.</p>
-            </div>
-          </article>
-
-          <article class="feature-card" data-reveal style="--reveal-delay: 70ms">
-            <div class="feature-top">
-              <span>02 / SHARED CONTEXT</span>
-            </div>
-            <div class="module-docs">
-              <div class="doc-back"><span>DECISIONS / 04</span><i></i><i></i><i></i></div>
-              <div class="doc-front">
-                <div class="doc-meta"><span>WEBSITE LAUNCH</span><span>v03</span></div>
-                <h3>What we’re<br />making next.</h3>
-                <p>Keep the why close to the work.</p>
-                <div class="doc-rule"></div>
-                <div class="doc-lines"><i></i><i></i><i></i></div>
-                <div class="doc-signature">
-                  <span class="avatar">M</span><span>Maria updated this today</span>
-                </div>
-              </div>
-            </div>
-            <div class="feature-caption">
-              <h3>Decisions stay close.</h3>
-              <p>Keep project briefs and decisions alongside the tasks they explain.</p>
-            </div>
-          </article>
-
-          <article class="feature-card" data-reveal style="--reveal-delay: 140ms">
-            <div class="feature-top">
-              <span>03 / SPENDING</span>
-            </div>
-            <div class="module-money">
-              <div class="money-heading">
-                <span class="eyebrow">PROJECT BUDGET</span><span>USD</span>
-              </div>
-              <div class="money-pebble">
-                <div class="pebble-ring ring-outer"></div>
-                <div class="pebble-ring ring-inner"></div>
-                <div class="pebble-copy">
-                  <span>AVAILABLE TO COMMIT</span><strong>$4,980</strong><small>of $5,000</small>
-                </div>
-              </div>
-              <div class="money-ledger">
-                <span><i class="spent-dot"></i>Spent <b>$0</b></span
-                ><span><i class="reserved-dot"></i>Reserved <b>$20</b></span>
-              </div>
-              <div class="money-request">
-                <span><b></b> Money</span><strong>$20</strong><small>Approved · reserved</small>
-              </div>
-            </div>
-            <div class="feature-caption">
-              <h3>Give spending a place in the plan.</h3>
-              <p>Set project budgets, review requests and record payments made outside Orluma.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="csv-band wrap" data-reveal>
-        <div class="csv-index">
-          <span>04</span>
-          <div class="csv-stem"></div>
-          <span>CSV</span>
-        </div>
-        <div class="csv-copy">
-          <p class="eyebrow">BANK CSV / LOCAL FILE IMPORT</p>
-          <h2>Bring completed expenses into context.</h2>
-          <p>
-            Map the columns, review each row, then assign it to a project and category. Orluma keeps
-            expense records and duplicate fingerprints — not your uploaded CSV or bank credentials.
-          </p>
-        </div>
-        <div class="scope-note">
-          <div>
-            <span>AVAILABLE NOW</span>
-            <p>CSV import · manual review · project budgets</p>
+        <div class="fork-card" data-reveal>
+          <div class="fork-glow" aria-hidden="true">
+            <img
+              src="./assets/art/fog-pebble.jpg"
+              width="1200"
+              height="1600"
+              alt=""
+              loading="lazy"
+            />
           </div>
-          <div>
-            <span>NOT INCLUDED</span>
-            <p>No bank connection, automatic sync or money transfers</p>
+          <div class="fork-card-copy">
+            <h2 id="fork-title" class="duo duo-lg">
+              <span class="duo-soft">Orluma</span>
+              <span>Yours</span>
+            </h2>
+            <p class="caption caption-center">
+              MIT licensed. No per-seat fees.<br />Run it locally or on infrastructure<br />you
+              choose.
+            </p>
           </div>
+          <a class="rail fork-cta" href="https://github.com/mariiateslia/orluma/fork">
+            <span class="knob" aria-hidden="true">+</span>
+            <span class="rail-pill">Fork on GitHub</span>
+          </a>
         </div>
-      </section>
 
-      <section class="section self-host wrap" id="self-host">
-        <div class="self-copy" data-reveal>
-          <p class="eyebrow">A PRODUCT YOU CAN MAKE YOUR OWN</p>
-          <h2>Fork the code.<br /><span>Choose the ground.</span></h2>
-          <p>
-            Orluma is MIT licensed and does not charge per seat. Run it locally with Docker Compose,
-            or deploy your own instance to infrastructure you choose. Hosting, email delivery and
-            backups may have a cost; your team controls those choices.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="https://github.com/mariiateslia/orluma/fork"
-              >Fork Orluma <span class="arrow" aria-hidden="true">↗</span></a
-            >
-            <a class="button" href="./self-hosting.html">Read the setup guide</a>
-          </div>
-        </div>
-        <div class="self-card" data-reveal style="--reveal-delay: 100ms">
-          <div class="self-card-head">
-            <span class="eyebrow">A LOCAL START</span><span>01—04</span>
-          </div>
-          <ol class="setup-steps">
-            <li><span>01</span><code>git clone</code></li>
-            <li><span>02</span><code>npm ci</code></li>
-            <li><span>03</span><code>npm run setup:local</code></li>
-            <li><span>04</span><code>docker compose up --build -d</code></li>
-          </ol>
-          <p>
-            Local development runs with PostgreSQL and Mailpit in Compose. No paid provider account
-            is required to try it locally.
-          </p>
-          <a href="./self-hosting.html"
-            >Requirements and production notes <span class="arrow" aria-hidden="true">↗</span></a
-          >
-        </div>
-      </section>
-
-      <section class="closing wrap" data-reveal>
-        <div class="closing-mark" aria-hidden="true">
-          <img src="./assets/orluma-mark.svg" alt="" />
-        </div>
-        <div class="closing-copy">
-          <p class="eyebrow">YOUR TEAM’S WORKSPACE</p>
-          <h2>Make room for<br />the work itself.</h2>
-        </div>
-        <a class="button button-light" href="https://github.com/mariiateslia/orluma/fork"
-          >Fork on GitHub <span class="arrow" aria-hidden="true">↗</span></a
-        >
+        <ol class="setup caption" data-reveal>
+          <li><span>01</span><code>git clone https://github.com/mariiateslia/orluma</code></li>
+          <li><span>02</span><code>npm ci</code></li>
+          <li><span>03</span><code>npm run setup:local</code></li>
+          <li><span>04</span><code>docker compose up --build -d</code></li>
+        </ol>
+        <p class="caption muted fork-note">
+          Hosting, email delivery and backups may have a cost; your team controls those choices.
+          <a href="./self-hosting.html">Self-hosting guide <span aria-hidden="true">↗</span></a>
+        </p>
       </section>
     </main>
 
-    <footer class="footer wrap">
-      <a class="brand" href="./"
-        ><img src="./assets/orluma-mark.svg" alt="" /><span>orluma</span></a
-      >
-      <p>Open source, self-hosted, yours to shape.</p>
-      <div>
-        <a href="./self-hosting.html">Self-hosting</a
-        ><a href="https://github.com/mariiateslia/orluma/blob/main/LICENSE">MIT license</a
-        ><a href="https://github.com/mariiateslia/orluma">GitHub</a>
-      </div>
-      <small>Orluma records expenses and decisions. Payments happen outside the app.</small>
+    <footer class="footer dark">
+      <a class="nav-brand" href="./">
+        <svg class="mark" aria-hidden="true"><use href="#mark" /></svg><span>ORLUMA</span>
+      </a>
+      <p class="caption muted">
+        Orluma records expenses and decisions.<br />Payments happen outside the app.
+      </p>
+      <nav class="footer-links caption" aria-label="Footer">
+        <a href="./self-hosting.html">Self-hosting</a>
+        <a href="https://github.com/mariiateslia/orluma/blob/main/LICENSE">MIT license</a>
+        <a href="https://github.com/mariiateslia/orluma">GitHub</a>
+      </nav>
     </footer>
+
     <script>
-      const revealItems = document.querySelectorAll('[data-reveal]');
-      document.documentElement.classList.add('motion-ready');
-      if (
-        'IntersectionObserver' in window &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        const observer = new IntersectionObserver(
-          (entries, currentObserver) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                currentObserver.unobserve(entry.target);
-              }
-            });
+      (() => {
+        const root = document.documentElement;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        root.classList.add('js');
+
+        const items = document.querySelectorAll('[data-reveal]');
+        if ('IntersectionObserver' in window && !reduce) {
+          const io = new IntersectionObserver(
+            (entries) =>
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add('in');
+                  io.unobserve(e.target);
+                }
+              }),
+            { threshold: 0, rootMargin: '0px 0px -8% 0px' },
+          );
+          items.forEach((el) => io.observe(el));
+        } else {
+          items.forEach((el) => el.classList.add('in'));
+        }
+
+        const nav = document.querySelector('[data-nav]');
+        const hero = document.querySelector('.hero');
+        const lights = document.querySelectorAll('.light');
+        const parallax = document.querySelector('[data-parallax]');
+        let ticking = false;
+        const update = () => {
+          ticking = false;
+          const y = window.scrollY;
+          const navMid = 36;
+          let onLight = false;
+          lights.forEach((s) => {
+            const r = s.getBoundingClientRect();
+            if (r.top <= navMid && r.bottom >= navMid) onLight = true;
+          });
+          nav.classList.toggle('on-light', onLight);
+          nav.classList.toggle('scrolled', y > 24);
+          if (parallax && !reduce && y < hero.offsetHeight) {
+            parallax.style.transform = `translate3d(0, ${y * 0.18}px, 0) scale(1.06)`;
+          }
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
           },
-          { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
+          { passive: true },
         );
-        revealItems.forEach((item) => observer.observe(item));
-      } else {
-        revealItems.forEach((item) => item.classList.add('is-visible'));
-      }
+        update();
+
+        const tour = document.querySelector('[data-tour]');
+        const video = tour && tour.querySelector('video');
+        if (video) {
+          const toggle = document.querySelector('[data-tour-toggle]');
+          const chapters = [...document.querySelectorAll('.tour-chapters button')];
+          const starts = chapters.map((b) => parseFloat(b.dataset.t));
+          const loopAt = parseFloat(chapters[chapters.length - 1].dataset.end);
+          let wanted = !reduce;
+          let visible = false;
+          let last = -1;
+          const rail = document.querySelector('.tour-chapters');
+          const sync = () => {
+            const playing = !video.paused;
+            toggle.classList.toggle('is-playing', playing);
+            toggle.setAttribute('aria-label', playing ? 'Pause tour' : 'Play tour');
+          };
+          const tick = () => {
+            const t = video.currentTime;
+            let i = t >= loopAt ? 0 : starts.findLastIndex((s) => t >= s);
+            if (i < 0) i = 0;
+            const end = i === chapters.length - 1 ? loopAt : (starts[i + 1] ?? video.duration);
+            const start = t >= loopAt ? loopAt : starts[i];
+            const p = Math.min(1, Math.max(0, (t - start) / ((end || video.duration) - start)));
+            if (i !== last && rail.scrollWidth > rail.clientWidth) {
+              const b = chapters[i];
+              rail.scrollTo({
+                left: b.offsetLeft - (rail.clientWidth - b.offsetWidth) / 2,
+                behavior: 'smooth',
+              });
+            }
+            last = i;
+            chapters.forEach((b, n) => {
+              b.classList.toggle('is-active', n === i);
+              b.setAttribute('aria-current', n === i ? 'step' : 'false');
+              b.style.setProperty('--p', n === i ? p.toFixed(3) : 0);
+            });
+            if (!video.paused) requestAnimationFrame(tick);
+          };
+          const apply = () => {
+            if (wanted && visible) video.play().catch(() => {});
+            else video.pause();
+          };
+          video.addEventListener('play', () => {
+            sync();
+            requestAnimationFrame(tick);
+          });
+          video.addEventListener('pause', sync);
+          video.addEventListener('seeked', tick);
+          toggle.addEventListener('click', () => {
+            wanted = video.paused;
+            apply();
+            if (wanted && !visible) video.play().catch(() => {});
+          });
+          chapters.forEach((b) =>
+            b.addEventListener('click', () => {
+              video.currentTime = parseFloat(b.dataset.t);
+              wanted = true;
+              video.play().catch(() => {});
+            }),
+          );
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(
+              ([e]) => {
+                visible = e.isIntersecting;
+                apply();
+              },
+              { threshold: 0.35 },
+            ).observe(tour);
+          } else {
+            visible = true;
+            apply();
+          }
+          tick();
+        }
+      })();
     </script>
   </body>
 </html>
