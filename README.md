@@ -20,9 +20,11 @@ Orluma is a self-hosted, open-source workspace for small teams. The code is MIT 
 
 ## Start locally
 
-Install Node.js 24 and Docker with Compose, then:
+Install Git, Node.js 24 and Docker with Compose, then clone the repository (or your fork):
 
 ```sh
+git clone https://github.com/mariiateslia/orluma.git
+cd orluma
 npm ci
 npm run setup:local
 docker compose up --build -d
